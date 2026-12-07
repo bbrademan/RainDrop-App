@@ -1827,7 +1827,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"New OpenSprinkler Device": {
+		"New RainDrop Device": {
 			"text": "Новое устройство OpenSprinkler",
 			"sourceHash": "7f31604af80e6394c723c658d39de79d9a431613288817301abd398d3cb2b62a",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -2016,7 +2016,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenSprinkler can send notifications to a specified email address using a given email and SMTP server.": {
+		"RainDrop can send notifications to a specified email address using a given email and SMTP server.": {
 			"text": "OpenSprinkler может отправлять уведомления на указанный адрес электронной почты через заданную почтовую учётную запись и сервер SMTP.",
 			"sourceHash": "c0b83abc3eb16eb2329ec457b68ec27e2a43583b64ee48adae13ad617e4cd13f",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
@@ -4068,7 +4068,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Welcome to the OpenSprinkler application. This app only works with the OpenSprinkler controller which must be installed and setup on your home network.": {
+		"Welcome to the RainDrop application. This app only works with the RainDrop controller which must be installed and setup on your home network.": {
 			"text": "Добро пожаловать в приложение OpenSprinkler. Оно работает только с контроллером OpenSprinkler, который должен быть установлен и настроен в вашей домашней сети.",
 			"sourceHash": "9e8e1ee997bd0cfae323f9bcc641342b0e9c4d2480eee93543f3cb2ab50e4202",
 			"contextHash": "0e5fecf07965c956f02258d6fd0a04b253640463a08f760f6d156ac0c9eefb3a",

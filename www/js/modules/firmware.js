@@ -575,7 +575,7 @@ OSApp.Firmware.checkFirmwareUpdate = function() {
 	if ( OSApp.Firmware.checkOSVersion( 200 ) && ( ( typeof parseFloat(OSApp.Firmware.getHWVersion()) === "number" && parseFloat(OSApp.Firmware.getHWVersion()) >= 3 ) || OSApp.Firmware.isOSPi() ) ) {
 
 		// Github API to get releases for OpenSprinkler firmware
-		$.getJSON( "https://api.github.com/repos/opensprinkler/opensprinkler-firmware/releases" ).done( function( data ) {
+		$.getJSON( "https://api.github.com/repos/bbrademan/RainDrop-Firmware/releases" ).done( function( data ) {
 			// Convert both the controller version and the site version to decimals
 			let controller = OSApp.currentSession.controller.options.fwv;
 			let recent = data[ 0 ].tag_name;

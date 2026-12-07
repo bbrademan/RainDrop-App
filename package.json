@@ -1,20 +1,20 @@
 {
-	"name": "opensprinkler",
+	"name": "raindrop-app",
 	"version": "0.0.0",
-	"description": "Designed to allow intuitive control of the OpenSprinkler irrigation controller.",
+	"description": "Web app for the RainDrop irrigation controller (based on the OpenSprinkler App).",
 	"keywords": [
 		"sprinklers",
 		"opensprinkler",
 		"sprinkler",
 		"water"
 	],
-	"homepage": "https://github.com/OpenSprinkler/OpenSprinkler-App",
+	"homepage": "https://github.com/bbrademan/RainDrop-App",
 	"bugs": {
-		"url": "https://github.com/OpenSprinkler/OpenSprinkler-App/issues"
+		"url": "https://github.com/bbrademan/RainDrop-App/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/OpenSprinkler/OpenSprinkler-App.git"
+		"url": "https://github.com/bbrademan/RainDrop-App.git"
 	},
 	"license": "AGPL-3.0",
 	"author": "Samer Albahra",

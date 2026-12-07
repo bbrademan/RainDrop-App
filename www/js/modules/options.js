@@ -935,7 +935,8 @@ OSApp.Options.showOptions = function( expandItem ) {
 							( providerNeedsKey && !weatherOptions.key ? "red " : "" ) +
 							"ui-input-text controlgroup-textinput ui-btn ui-body-inherit ui-corner-all ui-mini ui-shadow-inset ui-input-has-clear'>" +
 								"<input data-role='none' data-mini='true' autocomplete='off' autocorrect='off' autocapitalize='off' spellcheck='false' " +
-									"type='text' id='wtkey' value='" + ( weatherOptions.key || "" ) + "'>" +
+									"type='text' id='wtkey' placeholder='" + ( selectedProvider && selectedProvider.id === "XW" ? "CLIENT_ID:CLIENT_SECRET" : "" ) +
+									"' value='" + ( weatherOptions.key || "" ) + "'>" +
 								"<a href='#' tabindex='-1' aria-hidden='true' data-helptext='" + OSApp.Language._( "An invalid API key has been detected." ) +
 									"' class='hidden help-icon ui-input-clear ui-btn ui-icon-alert ui-btn-icon-notext ui-corner-all'>" +
 								"</a>" +
@@ -1727,6 +1728,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			needsKey = !!( provider && provider.needsKey );
 
 		key.parents( ".ui-field-contain" ).toggleClass( "hidden", !needsKey );
+		key.attr( "placeholder", providerId === "XW" ? "CLIENT_ID:CLIENT_SECRET" : "" );
 		key.parent().removeClass( "red green" );
 		key.siblings( ".help-icon" ).hide();
 		if ( needsKey && !key.val() ) {

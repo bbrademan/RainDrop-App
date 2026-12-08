@@ -325,7 +325,7 @@ msgid "Are you sure you want to logout?"
 msgstr ""
 
 #: www/js/modules/ui-dom.js:699
-msgid "Are you sure you want to reboot OpenSprinkler?"
+msgid "Are you sure you want to reboot ViriDrop?"
 msgstr ""
 
 #: www/js/modules/options.js:1695
@@ -1953,7 +1953,7 @@ msgid "Never"
 msgstr ""
 
 #: www/js/modules/sites.js:558
-msgid "New OpenSprinkler Device"
+msgid "New ViriDrop Device"
 msgstr ""
 
 #: www/js/modules/network.js:741
@@ -2137,7 +2137,7 @@ msgid ""
 msgstr ""
 
 #: www/js/modules/ui-dom.js:703
-msgid "OpenSprinkler is rebooting now"
+msgid "ViriDrop is rebooting now"
 msgstr ""
 
 #: www/index.html:103
@@ -2531,7 +2531,7 @@ msgid "Read Interval (s)"
 msgstr ""
 
 #: www/index.html:111
-msgid "Reboot OpenSprinkler"
+msgid "Reboot ViriDrop"
 msgstr ""
 
 #: www/js/modules/system-diagnostics.js:37
@@ -2817,7 +2817,7 @@ msgid "Scan For Device"
 msgstr ""
 
 #: www/js/modules/network.js:160
-msgid "Scanning for OpenSprinkler"
+msgid "Scanning for ViriDrop"
 msgstr ""
 
 #: www/js/modules/network.js:164
@@ -3954,7 +3954,7 @@ msgid ""
 msgstr ""
 
 #: www/js/modules/about.js:29
-msgid "User manual for OpenSprinkler is available at"
+msgid "User manual for ViriDrop is available at"
 msgstr ""
 
 #: www/js/modules/options.js:2359

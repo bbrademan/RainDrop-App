@@ -2493,7 +2493,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"New OpenSprinkler Device": {
+		"New ViriDrop Device": {
 			"text": "አዲስ የOpenSprinkler መሣሪያ",
 			"sourceHash": "7f31604af80e6394c723c658d39de79d9a431613288817301abd398d3cb2b62a",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -2745,7 +2745,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenSprinkler can send notifications to a specified email address using a given email and SMTP server.": {
+		"ViriDrop can send notifications to a specified email address using a given email and SMTP server.": {
 			"text": "OpenSprinkler በተሰጠ ኢሜይል እና የSMTP አገልጋይ በመጠቀም ወደ ተወሰነ የኢሜይል አድራሻ ማሳወቂያዎችን መላክ ይችላል።",
 			"sourceHash": "c0b83abc3eb16eb2329ec457b68ec27e2a43583b64ee48adae13ad617e4cd13f",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
@@ -4482,7 +4482,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"These options are only for an OpenSprinkler behind a proxy capable of SSL and/or Basic Authentication.": {
+		"These options are only for an ViriDrop behind a proxy capable of SSL and/or Basic Authentication.": {
 			"text": "እነዚህ አማራጮች SSL እና/ወይም መሠረታዊ ማረጋገጫ ከሚደግፍ ፕሮክሲ ጀርባ ላለ OpenSprinkler ብቻ ናቸው።",
 			"sourceHash": "ba80327b03cc8090da7a60225c8ce7b0479bf21dac2b999df6b24d774ebd9fe4",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -5445,7 +5445,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Wireless settings have been reset. Please follow the OpenSprinkler user manual on restoring connectivity.": {
+		"Wireless settings have been reset. Please follow the ViriDrop user manual on restoring connectivity.": {
 			"text": "የገመድ አልባ ቅንብሮች ወደ ነባሪ ተመልሰዋል። ግንኙነትን ለመመለስ በOpenSprinkler የተጠቃሚ መመሪያ ያሉትን መመሪያዎች ይከተሉ።",
 			"sourceHash": "c91abd6e8ee83e70a9f9b74ba1f38fb52c2e8aa7a1e694049dab98f5786fc3c4",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",

@@ -83,10 +83,10 @@ OSApp.Constants = {
 		}
 	},
 	weather: {
-		DEFAULT_WEATHER_SERVER_URL: "https://weather.opensprinkler.com",
+		DEFAULT_WEATHER_SERVER_URL: "https://weather.viridrop.com",
 		SERVER_DEFAULT_PROVIDER: "__server_default__",
 		PROVIDERS: [
-			{ name: "Apple WeatherKit", id: "Apple", needsKey: false },
+			{ name: "Xweather", id: "XW", needsKey: true },
 			{ name: "AccuWeather", id: "AW", needsKey: true },
 			{ name: "PirateWeather", id: "PW", needsKey: true },
 			{ name: "Open Weather Map", id: "OWM", needsKey: true },

@@ -2682,7 +2682,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"New OpenSprinkler Device": {
+		"New ViriDrop Device": {
 			"text": "Uus OpenSprinkler seade",
 			"sourceHash": "7f31604af80e6394c723c658d39de79d9a431613288817301abd398d3cb2b62a",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -2943,7 +2943,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenSprinkler can send notifications to a specified email address using a given email and SMTP server.": {
+		"ViriDrop can send notifications to a specified email address using a given email and SMTP server.": {
 			"text": "OpenSprinkler saab saata teavitusi määratud e-posti aadressile antud e-posti konto ja SMTP serveri kaudu.",
 			"sourceHash": "c0b83abc3eb16eb2329ec457b68ec27e2a43583b64ee48adae13ad617e4cd13f",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
@@ -2952,7 +2952,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenSprinkler is rebooting now": {
+		"ViriDrop is rebooting now": {
 			"text": "OpenSprinkler taaskäivitub praegu",
 			"sourceHash": "13e7ee49dcadee9abe18b4226b8bce9967af28fa121ef6d54b9e45c1e618be4d",
 			"contextHash": "089d08776f6f39521fba37db6965244177b77aa2d0c64c609fa598243f13d261",
@@ -3582,7 +3582,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Reboot OpenSprinkler": {
+		"Reboot ViriDrop": {
 			"text": "Taaskäivita OpenSprinkler",
 			"sourceHash": "4d02ee7ac377a3bbc9e85e4815818001ff4d5b61a8122597ce32aa752fda021d",
 			"contextHash": "1c7415f53055b2cb38320cbed8c292ae52f8f23481a7cb5e34f7d3b3b5b518e6",
@@ -3987,7 +3987,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Scanning for OpenSprinkler": {
+		"Scanning for ViriDrop": {
 			"text": "OpenSprinkler seadme otsimine",
 			"sourceHash": "51152ad4aa9d9b3580c9edf06af7baa7e0fdd4857e2767905527e79309afbbbf",
 			"contextHash": "73bac04a32a98f148cdecb8f0a4bd23e88e8512bc2745217758afd65c505a4ab",
@@ -5787,7 +5787,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Welcome to the OpenSprinkler application. This app only works with the OpenSprinkler controller which must be installed and setup on your home network.": {
+		"Welcome to the ViriDrop application. This app only works with the ViriDrop controller which must be installed and setup on your home network.": {
 			"text": "Tere tulemast OpenSprinkler rakendusse. See rakendus töötab ainult OpenSprinkler kontrolleriga, mis peab olema teie koduvõrku paigaldatud ja seadistatud.",
 			"sourceHash": "9e8e1ee997bd0cfae323f9bcc641342b0e9c4d2480eee93543f3cb2ab50e4202",
 			"contextHash": "0e5fecf07965c956f02258d6fd0a04b253640463a08f760f6d156ac0c9eefb3a",
@@ -5868,7 +5868,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Wireless settings have been reset. Please follow the OpenSprinkler user manual on restoring connectivity.": {
+		"Wireless settings have been reset. Please follow the ViriDrop user manual on restoring connectivity.": {
 			"text": "Traadita võrgu sätted on lähtestatud. Ühenduse taastamiseks järgige seadme OpenSprinkler kasutusjuhendit.",
 			"sourceHash": "c91abd6e8ee83e70a9f9b74ba1f38fb52c2e8aa7a1e694049dab98f5786fc3c4",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",

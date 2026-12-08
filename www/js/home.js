@@ -42,8 +42,8 @@ window.currLocal = true;
 		}
 		loadFailed = true;
 		clearInterval( readyInterval );
-		document.title = "OpenSprinkler: Unable to load";
-		document.body.innerHTML = "<div class='spinner' role='alert'><h1>Unable to load OpenSprinkler</h1>" +
+		document.title = "ViriDrop: Unable to load";
+		document.body.innerHTML = "<div class='spinner' role='alert'><h1>Unable to load ViriDrop</h1>" +
 			"<p class='feedback'></p><button type='button'>Reload</button></div>";
 		document.querySelector( ".feedback" ).textContent = typeof message === "string" ? message :
 			"Some application files could not load. Check your connection and reload the page.";
@@ -213,7 +213,7 @@ window.currLocal = true;
 	insertMeta( "apple-mobile-web-app-status-bar-style", "black" );
 
 	// Give the app a name to be used when added to home screen
-	insertMeta( "apple-mobile-web-app-title", "OpenSprinkler" );
+	insertMeta( "apple-mobile-web-app-title", "ViriDrop" );
 
 	// Ensure browser knows the content-type of UTF-8
 	insertMeta( "content-type", "text/html; charset=utf-8" );
@@ -440,7 +440,7 @@ window.currLocal = true;
 			} );
 
 			// Change title to reflect current state
-			document.title = "OpenSprinkler: Login";
+			document.title = "ViriDrop: Login";
 		}
 
 		// Hide the body while we modify the DOM
@@ -472,7 +472,7 @@ window.currLocal = true;
 					}
 
 					// Change title to reflect loading finished
-					document.title = "OpenSprinkler";
+					document.title = "ViriDrop";
 
 					// Inject pages into DOM
 					body.html( pages[ 1 ] );

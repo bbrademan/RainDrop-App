@@ -935,7 +935,8 @@ OSApp.Options.showOptions = function( expandItem ) {
 							( providerNeedsKey && !weatherOptions.key ? "red " : "" ) +
 							"ui-input-text controlgroup-textinput ui-btn ui-body-inherit ui-corner-all ui-mini ui-shadow-inset ui-input-has-clear'>" +
 								"<input data-role='none' data-mini='true' autocomplete='off' autocorrect='off' autocapitalize='off' spellcheck='false' " +
-									"type='text' id='wtkey' value='" + ( weatherOptions.key || "" ) + "'>" +
+									"type='text' id='wtkey' placeholder='" + ( selectedProvider && selectedProvider.id === "XW" ? "CLIENT_ID:CLIENT_SECRET" : "" ) +
+									"' value='" + ( weatherOptions.key || "" ) + "'>" +
 								"<a href='#' tabindex='-1' aria-hidden='true' data-helptext='" + OSApp.Language._( "An invalid API key has been detected." ) +
 									"' class='hidden help-icon ui-input-clear ui-btn ui-icon-alert ui-btn-icon-notext ui-corner-all'>" +
 								"</a>" +
@@ -1058,7 +1059,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			list += "<div class='ui-field-contain'>" +
 						"<label for='email'>" + OSApp.Language._( "Email Notifications" ) +
 							"<button style='display:inline-block;' data-helptext='" +
-								OSApp.Language._( "OpenSprinkler can send notifications to a specified email address using a given email and SMTP server." ) +
+								OSApp.Language._( "ViriDrop can send notifications to a specified email address using a given email and SMTP server." ) +
 								"' class='help-icon btn-no-border ui-btn ui-icon-info ui-btn-icon-notext'>" +
 							"</button>" +
 						"</label>" +
@@ -1702,7 +1703,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			OSApp.Language._( "This will delete the stored SSID/password for your wireless network and return the device to access point mode" ), function() {
 			OSApp.Firmware.sendToOS( "/cv?pw=&ap=1" ).done( function() {
 				$.mobile.document.one( "pageshow", function() {
-					OSApp.Errors.showError( OSApp.Language._( "Wireless settings have been reset. Please follow the OpenSprinkler user manual on restoring connectivity." ) );
+					OSApp.Errors.showError( OSApp.Language._( "Wireless settings have been reset. Please follow the ViriDrop user manual on restoring connectivity." ) );
 				} );
 				OSApp.UIDom.goBack();
 			} );
@@ -1727,6 +1728,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			needsKey = !!( provider && provider.needsKey );
 
 		key.parents( ".ui-field-contain" ).toggleClass( "hidden", !needsKey );
+		key.attr( "placeholder", providerId === "XW" ? "CLIENT_ID:CLIENT_SECRET" : "" );
 		key.parent().removeClass( "red green" );
 		key.siblings( ".help-icon" ).hide();
 		if ( needsKey && !key.val() ) {

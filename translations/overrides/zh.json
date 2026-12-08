@@ -178,7 +178,7 @@
 		"Network": "网络",
 		"Network Failure": "网络故障",
 		"Network name advertised to your router when using DHCP. Leave empty to restore the device default. Use up to 32 letters, numbers or hyphens. This is separate from Device Name.": "使用DHCP时向路由器报告的网络名称。留空可恢复设备默认值。最多使用32个字母、数字或连字符。此名称与设备名称不同。",
-		"New OpenSprinkler Device": "新OpenSprinkler设备",
+		"New ViriDrop Device": "新ViriDrop设备",
 		"New Sensor": "新建传感器",
 		"No Adjustment": "不调整",
 		"No sensor data in the selected time range. Older data may exist; choose a longer range above.": "所选时间范围内没有传感器数据。可能存在更早的数据，请在上方选择更长的时间范围。",

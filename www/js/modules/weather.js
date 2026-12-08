@@ -751,7 +751,8 @@ OSApp.Weather.isCustomWeatherServer = function( weatherServer ) {
 
 	try {
 		var parsed = new URL( normalized );
-		return parsed.hostname.toLowerCase() !== "weather.opensprinkler.com" ||
+		// Both names reach the same ViriDrop weather server (visual-av.com was used during development).
+		return [ "weather.viridrop.com", "weather.visual-av.com" ].indexOf( parsed.hostname.toLowerCase() ) === -1 ||
 			parsed.port !== "" ||
 			parsed.pathname.replace( /\/+$/, "" ) !== "" ||
 			parsed.search !== "" ||
@@ -885,8 +886,9 @@ OSApp.Weather.makeAttribution = function( provider ) {
 
 	var attrib = "<div class='weatherAttribution'>";
 	switch ( provider ) {
-		case "Apple":
-			attrib += OSApp.Language._( "Powered by Apple" );
+		case "Xweather":
+		case "XW":
+			attrib += "<a href='https://www.xweather.com/' target='_blank'>" + OSApp.Language._( "Powered by Xweather" ) + "</a>";
 			break;
 		case "DarkSky":
 		case "DS":
@@ -1021,13 +1023,24 @@ OSApp.Weather.testAPIKey = function( key, provider, callback ) {
 		case "WU":
 			url = "https://api.weather.com/v2/pws/observations/current?stationId=KMAHANOV10&format=json&units=m&apiKey=" + key;
 			break;
+		case "XW": {
+			// Xweather keys are entered as CLIENT_ID:CLIENT_SECRET
+			const parts = /^\s*([A-Za-z0-9_-]{8,64})\s*[:,]\s*([A-Za-z0-9_-]{8,128})\s*$/.exec( key || "" );
+			if ( !parts ) {
+				callback( false );
+				return;
+			}
+			url = "https://data.api.xweather.com/conditions/42,-75?plimit=1&client_id=" + encodeURIComponent( parts[ 1 ] ) +
+				"&client_secret=" + encodeURIComponent( parts[ 2 ] );
+			break;
+		}
 	}
 
 	$.ajax( {
 		url: url,
 		cache: true
 	} ).done( function( data ) {
-		if ( data.errors ) {
+		if ( data.errors || data.success === false ) {
 			callback( false );
 			return;
 		}

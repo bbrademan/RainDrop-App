@@ -38,12 +38,14 @@ describe("Weather Server Default Provider Checks", function () {
 
 	it("recognizes normalized official weather-server URLs", function () {
 		[
-			"weather.opensprinkler.com",
-			"http://weather.opensprinkler.com",
-			"https://weather.opensprinkler.com",
-			"HTTPS://WEATHER.OPENSPRINKLER.COM/",
-			"https://weather.opensprinkler.com:443/",
-			"http://weather.opensprinkler.com:80/"
+			"weather.viridrop.com",
+			"https://weather.viridrop.com/",
+			"weather.visual-av.com",
+			"http://weather.visual-av.com",
+			"https://weather.visual-av.com",
+			"HTTPS://WEATHER.VISUAL-AV.COM/",
+			"https://weather.visual-av.com:443/",
+			"http://weather.visual-av.com:80/"
 		].forEach(function (url) {
 			assert.isFalse(OSApp.Weather.isCustomWeatherServer(url), url);
 		});
@@ -85,12 +87,12 @@ describe("Weather Server Default Provider Checks", function () {
 	});
 
 	it("does not offer Default Provider for the official server", function () {
-		OSApp.currentSession.controller.settings.wsp = "https://weather.opensprinkler.com/";
+		OSApp.currentSession.controller.settings.wsp = "https://weather.visual-av.com/";
 		OSApp.currentSession.controller.settings.wto = {};
 		OSApp.Options.showOptions();
 
 		assert.lengthOf($("#weatherSelect option[value='__server_default__']"), 0);
-		assert.equal($("#weatherSelect").val(), "Apple");
+		assert.equal($("#weatherSelect").val(), "XW");
 	});
 
 	it("offers Default Provider last and selects it for a custom server without a provider", function () {
@@ -121,7 +123,7 @@ describe("Weather Server Default Provider Checks", function () {
 
 	it("removes provider overrides while preserving adjustment options", function () {
 		var prepared = OSApp.Weather.prepareWeatherOptions({
-			provider: "Apple",
+			provider: "XW",
 			key: "old-key",
 			pws: "station",
 			h: 100,
@@ -149,7 +151,7 @@ describe("Weather Server Default Provider Checks", function () {
 	});
 
 	it("updates regular-provider keys without persisting an untouched selector default", function () {
-		var prepared = OSApp.Weather.prepareWeatherOptions({ h: 100 }, "Apple", "new-key");
+		var prepared = OSApp.Weather.prepareWeatherOptions({ h: 100 }, "XW", "new-key");
 
 		assert.deepEqual(prepared, { key: "new-key", h: 100 });
 	});
@@ -235,8 +237,8 @@ describe("Weather Server Default Provider Checks", function () {
 		}
 	});
 
-	it("does not persist the displayed Apple default on an official server", function () {
-		OSApp.currentSession.controller.settings.wsp = "weather.opensprinkler.com";
+	it("does not persist the displayed Xweather default on an official server", function () {
+		OSApp.currentSession.controller.settings.wsp = "weather.visual-av.com";
 		OSApp.currentSession.controller.settings.wto = {};
 		var request = sinon.stub(OSApp.Firmware, "sendToOS").returns($.Deferred().promise());
 

@@ -157,7 +157,7 @@ OSApp.Network.startScan = function( port, type ) {
 	baseip = ip.join( "." );
 
 	if ( type === 0 ) {
-		text = OSApp.Language._( "Scanning for OpenSprinkler" );
+		text = OSApp.Language._( "Scanning for ViriDrop" );
 	} else if ( type === 1 ) {
 		text = OSApp.Language._( "Scanning for OpenSprinkler Pi" );
 	} else if ( type === 2 ) {

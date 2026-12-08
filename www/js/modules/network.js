@@ -285,7 +285,7 @@ OSApp.Network.checkPublicAccess = function( eip ) {
 						title: OSApp.Language._( "Remote access is not enabled" ),
 						desc: OSApp.Language._( "Click here to troubleshoot remote access issues" ),
 						on: function() {
-							window.open( "https://openthings.freshdesk.com/support/solutions/articles/5000569763",
+							window.open( "https://github.com/bbrademan/ViriDrop-App/issues",
 								"_blank", "location=" + ( OSApp.currentDevice.isAndroid ? "yes" : "no" ) +
 								",enableViewportScale=yes,toolbarposition=top,closebuttoncaption=" + OSApp.Language._( "Back" )
 							);

@@ -45,6 +45,19 @@ files.forEach(f => copy(path.join(www, f), path.join(out, f)));
 resources.forEach(f => copy(path.join(root, f), path.join(out, f)));
 fs.writeFileSync(path.join(out, "modules.json"), JSON.stringify(modules, null, 2));
 
+// Stamp the app version (OpenSprinkler's CI did this; here: date + git commit).
+let commit = "";
+try {
+	commit = (await import("node:child_process")).execSync("git rev-parse --short HEAD", { cwd: root }).toString().trim();
+} catch { /* not a git checkout */ }
+const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
+const version = process.env.VIRIDROP_APP_VERSION || (commit ? `${today}-${commit}` : today);
+const mainFile = path.join(out, "js", "main.js");
+const mainText = fs.readFileSync(mainFile, "utf8");
+if (mainText.includes("appVersion: '0.0.0'")) {
+	fs.writeFileSync(mainFile, mainText.replace("appVersion: '0.0.0'", `appVersion: '${version}'`));
+}
+
 const assets = files.concat(resources, "modules.json").sort();
 const hash = crypto.createHash("sha256");
 for (const f of assets) {
@@ -65,4 +78,4 @@ if (!loader.includes(marker)) {
 fs.writeFileSync(loaderFile, loader.replace(marker, `var assetPath = "${assetPath}";`));
 
 const bytes = walk(out).reduce((sum, f) => sum + fs.statSync(f).size, 0);
-console.log(`Built ${assets.length} assets into build/firmware (${(bytes / 1048576).toFixed(1)} MB), asset path ${assetPath}`);
+console.log(`ViriDrop app ${version}: built ${assets.length} assets into build/firmware (${(bytes / 1048576).toFixed(1)} MB), asset path ${assetPath}`);

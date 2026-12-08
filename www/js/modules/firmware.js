@@ -664,7 +664,7 @@ OSApp.Firmware.checkFirmwareUpdate = function() {
 										function() {
 											$.mobile.loading( "show", {
 												html: "<div class='center'>" + OSApp.Language._( "Update did not complete." ) + "<br>" +
-													"<a class='iab ui-btn' href='https://openthings.freshdesk.com/support/solutions/articles/5000631599-installing-and-updating-the-unified-firmware#upgrade'>" + OSApp.Language._( "Update Guide" ) + "</a></div>",
+													"<a class='iab ui-btn' href='https://github.com/bbrademan/ViriDrop-Firmware/releases'>" + OSApp.Language._( "Update Guide" ) + "</a></div>",
 												textVisible: true,
 												theme: "b"
 											} );
@@ -676,8 +676,8 @@ OSApp.Firmware.checkFirmwareUpdate = function() {
 								popup.find( ".guide" ).on( "click", function() {
 
 										var url = OSApp.currentSession.controller.options.hwv > 63 ?
-											"https://openthings.freshdesk.com/support/solutions/articles/5000631599-installing-and-updating-the-unified-firmware#upgrade"
-											: "https://openthings.freshdesk.com/support/solutions/articles/5000381694-opensprinkler-firmware-update-guide";
+											"https://github.com/bbrademan/ViriDrop-Firmware/releases"
+											: "https://github.com/bbrademan/ViriDrop-Firmware/releases";
 
 										// Open the firmware upgrade guide in a child browser
 										$( "<a class='hidden iab' href='" + url + "'></a>" )
@@ -742,7 +742,7 @@ OSApp.Firmware.showUnifiedFirmwareNotification = function() {
 				title: OSApp.Language._( "Unified firmware is now available" ),
 				desc: OSApp.Language._( "Click here for more details" ),
 				on: function() {
-					window.open( "https://openthings.freshdesk.com/support/solutions/articles/5000631599",
+					window.open( "https://github.com/bbrademan/ViriDrop-Firmware/releases",
 						"_blank", "location=" + ( OSApp.currentDevice.isAndroid ? "yes" : "no" ) +
 						",enableViewportScale=yes,toolbarposition=top,closebuttoncaption=" + OSApp.Language._( "Back" )
 					);

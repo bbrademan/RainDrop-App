@@ -215,7 +215,7 @@ OSApp.Status.checkStatus = function() {
 					"Please check your wiring and perform a <b>solenoid resistance test</b>. " +
 					"After fixing, you can clear the alert here. " +
 					"For more instructions, visit our support site"
-				) + ": <a href='https://support.opensprinkler.com' target='_blank' rel='noopener'>support.opensprinkler.com</a>.";
+				) + ": <a href='https://github.com/bbrademan/ViriDrop-App/issues' target='_blank' rel='noopener'>github.com/bbrademan/ViriDrop-App</a>.";
 
 				var popup = $(
 					"<div data-role='popup' data-theme='a' class='ocs-popup' id='ocsInfo'>" +

@@ -27,8 +27,8 @@ OSApp.About.displayPage = function() {
 					<li>
 						<p>
 							${OSApp.Language._("User manual for ViriDrop is available at")}
-							<a class="iab" target="_blank" href="https://openthings.freshdesk.com/support/solutions/folders/5000147083">
-								https://support.openthings.io
+							<a class="iab" target="_blank" href="https://github.com/bbrademan/ViriDrop-Firmware#readme">
+								https://github.com/bbrademan/ViriDrop-Firmware#readme
 							</a>
 						</p>
 					</li>

@@ -26,12 +26,6 @@ OSApp.Welcome.displayPage = function() {
 			"<p class='rain-desc'>" +
 			OSApp.Language._( "Welcome to the ViriDrop application. This app only works with the ViriDrop controller which must be installed and setup on your home network." ) +
 			"</p>" +
-			"<a class='iab iabNoScale ui-btn ui-mini center' target='_blank' href='https://opensprinkler.com/product/opensprinkler/'>" +
-			OSApp.Language._( "Purchase OpenSprinkler" ) +
-			"</a>" +
-			"</li>" +
-			"<li class='ui-first-child ui-last-child'>" +
-			"<a href='#' class='ui-btn center cloud-login'>" + OSApp.Language._( "OpenSprinkler.com Login" ) + "</a>" +
 			"</li>" +
 			"<hr class='content-divider'>" +
 			"<li id='auto-scan' class='ui-first-child'>" +

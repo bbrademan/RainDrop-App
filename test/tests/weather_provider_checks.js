@@ -38,12 +38,12 @@ describe("Weather Server Default Provider Checks", function () {
 
 	it("recognizes normalized official weather-server URLs", function () {
 		[
-			"weather.opensprinkler.com",
-			"http://weather.opensprinkler.com",
-			"https://weather.opensprinkler.com",
-			"HTTPS://WEATHER.OPENSPRINKLER.COM/",
-			"https://weather.opensprinkler.com:443/",
-			"http://weather.opensprinkler.com:80/"
+			"weather.visual-av.com",
+			"http://weather.visual-av.com",
+			"https://weather.visual-av.com",
+			"HTTPS://WEATHER.VISUAL-AV.COM/",
+			"https://weather.visual-av.com:443/",
+			"http://weather.visual-av.com:80/"
 		].forEach(function (url) {
 			assert.isFalse(OSApp.Weather.isCustomWeatherServer(url), url);
 		});
@@ -85,7 +85,7 @@ describe("Weather Server Default Provider Checks", function () {
 	});
 
 	it("does not offer Default Provider for the official server", function () {
-		OSApp.currentSession.controller.settings.wsp = "https://weather.opensprinkler.com/";
+		OSApp.currentSession.controller.settings.wsp = "https://weather.visual-av.com/";
 		OSApp.currentSession.controller.settings.wto = {};
 		OSApp.Options.showOptions();
 
@@ -236,7 +236,7 @@ describe("Weather Server Default Provider Checks", function () {
 	});
 
 	it("does not persist the displayed Xweather default on an official server", function () {
-		OSApp.currentSession.controller.settings.wsp = "weather.opensprinkler.com";
+		OSApp.currentSession.controller.settings.wsp = "weather.visual-av.com";
 		OSApp.currentSession.controller.settings.wto = {};
 		var request = sinon.stub(OSApp.Firmware, "sendToOS").returns($.Deferred().promise());
 

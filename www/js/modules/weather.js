@@ -751,7 +751,7 @@ OSApp.Weather.isCustomWeatherServer = function( weatherServer ) {
 
 	try {
 		var parsed = new URL( normalized );
-		return parsed.hostname.toLowerCase() !== "weather.opensprinkler.com" ||
+		return parsed.hostname.toLowerCase() !== "weather.visual-av.com" ||
 			parsed.port !== "" ||
 			parsed.pathname.replace( /\/+$/, "" ) !== "" ||
 			parsed.search !== "" ||

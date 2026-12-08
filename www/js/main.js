@@ -83,7 +83,7 @@ OSApp.Constants = {
 		}
 	},
 	weather: {
-		DEFAULT_WEATHER_SERVER_URL: "https://weather.opensprinkler.com",
+		DEFAULT_WEATHER_SERVER_URL: "https://weather.visual-av.com",
 		SERVER_DEFAULT_PROVIDER: "__server_default__",
 		PROVIDERS: [
 			{ name: "Xweather", id: "XW", needsKey: true },

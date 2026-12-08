@@ -1059,7 +1059,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			list += "<div class='ui-field-contain'>" +
 						"<label for='email'>" + OSApp.Language._( "Email Notifications" ) +
 							"<button style='display:inline-block;' data-helptext='" +
-								OSApp.Language._( "RainDrop can send notifications to a specified email address using a given email and SMTP server." ) +
+								OSApp.Language._( "ViriDrop can send notifications to a specified email address using a given email and SMTP server." ) +
 								"' class='help-icon btn-no-border ui-btn ui-icon-info ui-btn-icon-notext'>" +
 							"</button>" +
 						"</label>" +
@@ -1703,7 +1703,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			OSApp.Language._( "This will delete the stored SSID/password for your wireless network and return the device to access point mode" ), function() {
 			OSApp.Firmware.sendToOS( "/cv?pw=&ap=1" ).done( function() {
 				$.mobile.document.one( "pageshow", function() {
-					OSApp.Errors.showError( OSApp.Language._( "Wireless settings have been reset. Please follow the RainDrop user manual on restoring connectivity." ) );
+					OSApp.Errors.showError( OSApp.Language._( "Wireless settings have been reset. Please follow the ViriDrop user manual on restoring connectivity." ) );
 				} );
 				OSApp.UIDom.goBack();
 			} );

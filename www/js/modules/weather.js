@@ -751,7 +751,8 @@ OSApp.Weather.isCustomWeatherServer = function( weatherServer ) {
 
 	try {
 		var parsed = new URL( normalized );
-		return parsed.hostname.toLowerCase() !== "weather.visual-av.com" ||
+		// Both names reach the same ViriDrop weather server (visual-av.com was used during development).
+		return [ "weather.viridrop.com", "weather.visual-av.com" ].indexOf( parsed.hostname.toLowerCase() ) === -1 ||
 			parsed.port !== "" ||
 			parsed.pathname.replace( /\/+$/, "" ) !== "" ||
 			parsed.search !== "" ||

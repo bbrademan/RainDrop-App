@@ -1620,7 +1620,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"New RainDrop Device": {
+		"New ViriDrop Device": {
 			"text": "Új OpenSprinkler-eszköz",
 			"sourceHash": "7f31604af80e6394c723c658d39de79d9a431613288817301abd398d3cb2b62a",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -1782,7 +1782,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"RainDrop can send notifications to a specified email address using a given email and SMTP server.": {
+		"ViriDrop can send notifications to a specified email address using a given email and SMTP server.": {
 			"text": "Az OpenSprinkler értesítéseket küldhet egy megadott e-mail-címre a beállított e-mail-cím és SMTP-kiszolgáló használatával.",
 			"sourceHash": "c0b83abc3eb16eb2329ec457b68ec27e2a43583b64ee48adae13ad617e4cd13f",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",

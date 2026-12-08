@@ -1,7 +1,7 @@
 {
-	"name": "raindrop-app",
+	"name": "viridrop-app",
 	"version": "0.0.0",
-	"description": "Web app for the RainDrop irrigation controller (based on the OpenSprinkler App).",
+	"description": "Web app for the ViriDrop irrigation controller (based on the OpenSprinkler App).",
 	"keywords": [
 		"sprinklers",
 		"opensprinkler",

@@ -531,7 +531,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Are you sure you want to reboot RainDrop?": {
+		"Are you sure you want to reboot ViriDrop?": {
 			"text": "Είστε σίγουροι ότι θέλετε να επανεκκινήσετε το OpenSprinkler;",
 			"sourceHash": "5bec2184981a4cf0007a19aa7af09c9a23415a670d856379c089cf2a7ca0037e",
 			"contextHash": "089d08776f6f39521fba37db6965244177b77aa2d0c64c609fa598243f13d261",
@@ -2799,7 +2799,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"New RainDrop Device": {
+		"New ViriDrop Device": {
 			"text": "Νέα συσκευή OpenSprinkler",
 			"sourceHash": "7f31604af80e6394c723c658d39de79d9a431613288817301abd398d3cb2b62a",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -3069,7 +3069,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"RainDrop can send notifications to a specified email address using a given email and SMTP server.": {
+		"ViriDrop can send notifications to a specified email address using a given email and SMTP server.": {
 			"text": "Το OpenSprinkler μπορεί να στέλνει ειδοποιήσεις σε καθορισμένη διεύθυνση email μέσω ενός λογαριασμού email και διακομιστή SMTP.",
 			"sourceHash": "c0b83abc3eb16eb2329ec457b68ec27e2a43583b64ee48adae13ad617e4cd13f",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
@@ -3078,7 +3078,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"RainDrop is rebooting now": {
+		"ViriDrop is rebooting now": {
 			"text": "Το OpenSprinkler επανεκκινείται τώρα",
 			"sourceHash": "13e7ee49dcadee9abe18b4226b8bce9967af28fa121ef6d54b9e45c1e618be4d",
 			"contextHash": "089d08776f6f39521fba37db6965244177b77aa2d0c64c609fa598243f13d261",
@@ -5085,7 +5085,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"These options are only for an RainDrop behind a proxy capable of SSL and/or Basic Authentication.": {
+		"These options are only for an ViriDrop behind a proxy capable of SSL and/or Basic Authentication.": {
 			"text": "Αυτές οι επιλογές αφορούν μόνο OpenSprinkler πίσω από διακομιστή μεσολάβησης που υποστηρίζει SSL ή/και βασικό έλεγχο ταυτότητας.",
 			"sourceHash": "ba80327b03cc8090da7a60225c8ce7b0479bf21dac2b999df6b24d774ebd9fe4",
 			"contextHash": "aca7d5f568d52c1f83cacb56af4bcfc60e0592fe0fc29d5392aec658fb4896ac",
@@ -6057,7 +6057,7 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"Wireless settings have been reset. Please follow the RainDrop user manual on restoring connectivity.": {
+		"Wireless settings have been reset. Please follow the ViriDrop user manual on restoring connectivity.": {
 			"text": "Έγινε επαναφορά των ασύρματων ρυθμίσεων. Ακολουθήστε το εγχειρίδιο χρήσης OpenSprinkler για να αποκαταστήσετε τη σύνδεση.",
 			"sourceHash": "c91abd6e8ee83e70a9f9b74ba1f38fb52c2e8aa7a1e694049dab98f5786fc3c4",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",

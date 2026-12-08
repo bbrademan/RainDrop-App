@@ -38,6 +38,8 @@ describe("Weather Server Default Provider Checks", function () {
 
 	it("recognizes normalized official weather-server URLs", function () {
 		[
+			"weather.viridrop.com",
+			"https://weather.viridrop.com/",
 			"weather.visual-av.com",
 			"http://weather.visual-av.com",
 			"https://weather.visual-av.com",

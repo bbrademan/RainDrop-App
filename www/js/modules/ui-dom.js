@@ -696,11 +696,11 @@ OSApp.UIDom.bindPanel = function() {
 	} ).find( "span:first" ).html( operation() ).attr( "data-translate", operation() );
 
 	panel.find( ".reboot-os" ).on( "click", function() {
-		OSApp.UIDom.areYouSure( OSApp.Language._( "Are you sure you want to reboot RainDrop?" ), "", function() {
+		OSApp.UIDom.areYouSure( OSApp.Language._( "Are you sure you want to reboot ViriDrop?" ), "", function() {
 			$.mobile.loading( "show" );
 			OSApp.Firmware.sendToOS( "/cv?pw=&rbt=1" ).done( function() {
 				$.mobile.loading( "hide" );
-				OSApp.Errors.showError( OSApp.Language._( "RainDrop is rebooting now" ) );
+				OSApp.Errors.showError( OSApp.Language._( "ViriDrop is rebooting now" ) );
 			} );
 		} );
 		return false;

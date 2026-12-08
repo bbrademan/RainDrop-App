@@ -42,7 +42,7 @@ OSApp.Sites.displayPage = function() {
 				e.stopImmediatePropagation();
 			} );
 
-			document.title = "RainDrop";
+			document.title = "ViriDrop";
 		},
 		popup = $( "<div data-role='popup' id='addsite' data-theme='b'>" +
 			"<ul data-role='listview'>" +
@@ -140,7 +140,7 @@ OSApp.Sites.displayPage = function() {
 							"<h3>" +
 							"<span style='line-height:23px'>" + OSApp.Language._( "Advanced" ) + "</span>" +
 							"<button data-helptext='" +
-							OSApp.Language._( "These options are only for an RainDrop behind a proxy capable of SSL and/or Basic Authentication." ) +
+							OSApp.Language._( "These options are only for an ViriDrop behind a proxy capable of SSL and/or Basic Authentication." ) +
 							"' class='collapsible-button-right help-icon btn-no-border ui-btn ui-icon-info ui-btn-icon-notext'></button>" +
 							"</h3>" +
 							"<label for='usessl-" + i + "'>" +
@@ -555,7 +555,7 @@ OSApp.Sites.showAddNew = function( autoIP, closeOld ) {
 	var isAuto = ( autoIP ) ? true : false,
 		addnew = $( "<div data-role='popup' id='addnew' data-theme='a' data-overlay-theme='b'>" +
 			"<div data-role='header' data-theme='b'>" +
-				"<h1>" + OSApp.Language._( "New RainDrop Device" ) + "</h1>" +
+				"<h1>" + OSApp.Language._( "New ViriDrop Device" ) + "</h1>" +
 			"</div>" +
 			"<div class='ui-content' id='addnew-content'>" +
 				"<form method='post' novalidate>" +
@@ -945,7 +945,7 @@ OSApp.Sites.newLoad = function() {
 			// Show site name instead of default Information bar
 			if ( !OSApp.currentSession.local ) {
 				$( "#info-list" ).find( "li[data-role='list-divider']" ).text( name );
-				document.title = "RainDrop - " + name;
+				document.title = "ViriDrop - " + name;
 			} else {
 				$( "#info-list" ).find( "li[data-role='list-divider']" ).text( OSApp.Language._( "Information" ) );
 			}

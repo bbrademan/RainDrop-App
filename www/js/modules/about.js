@@ -26,7 +26,7 @@ OSApp.About.displayPage = function() {
 				<ul data-role="listview" data-inset="true">
 					<li>
 						<p>
-							${OSApp.Language._("User manual for RainDrop is available at")}
+							${OSApp.Language._("User manual for ViriDrop is available at")}
 							<a class="iab" target="_blank" href="https://openthings.freshdesk.com/support/solutions/folders/5000147083">
 								https://support.openthings.io
 							</a>
@@ -42,7 +42,7 @@ OSApp.About.displayPage = function() {
 							</a>
 						</p>
 						<p>
-							RainDrop is based on the OpenSprinkler App by Samer Albahra and the OpenSprinkler contributors, licensed under the GNU AGPL v3.
+							ViriDrop is based on the OpenSprinkler App by Samer Albahra and the OpenSprinkler contributors, licensed under the GNU AGPL v3.
 						</p>
 						<p>
 							${OSApp.Language._("Language localization is crowdsourced using Transifex available at")}

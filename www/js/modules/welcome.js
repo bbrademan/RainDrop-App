@@ -24,7 +24,7 @@ OSApp.Welcome.displayPage = function() {
 			"<li><div class='logo' id='welcome_logo'></div></li>" +
 			"<li class='ui-li-static ui-body-inherit ui-first-child ui-last-child ui-li-separate'>" +
 			"<p class='rain-desc'>" +
-			OSApp.Language._( "Welcome to the RainDrop application. This app only works with the RainDrop controller which must be installed and setup on your home network." ) +
+			OSApp.Language._( "Welcome to the ViriDrop application. This app only works with the ViriDrop controller which must be installed and setup on your home network." ) +
 			"</p>" +
 			"<a class='iab iabNoScale ui-btn ui-mini center' target='_blank' href='https://opensprinkler.com/product/opensprinkler/'>" +
 			OSApp.Language._( "Purchase OpenSprinkler" ) +

@@ -27,7 +27,7 @@ window.currLocal = true;
 
 	function getAssetLocation() {
 		var mainScript = document.currentScript || document.querySelector( "script[src$='home.js'], script[src*='home.js?']" ),
-			def = "https://ui.opensprinkler.com/";
+			def = "https://ui.viridrop.com/";
 
 		if ( !mainScript || !mainScript.src ) {
 			return def;

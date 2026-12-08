@@ -440,7 +440,7 @@
 		"Network Failure": "Netwerkstoring",
 		"Network name advertised to your router when using DHCP. Leave empty to restore the device default. Use up to 32 letters, numbers or hyphens. This is separate from Device Name.": "Netwerknaam die bij gebruik van DHCP aan uw router wordt doorgegeven. Laat leeg om de apparaatstandaard te herstellen. Gebruik maximaal 32 letters, cijfers of koppeltekens. Dit staat los van Apparaatnaam.",
 		"Never": "Nooit",
-		"New ViriDrop Device": "Nieuw RainDrop-apparaat",
+		"New ViriDrop Device": "Nieuw ViriDrop-apparaat",
 		"New Password": "Nieuw Wachtwoord",
 		"New Program Adjustment": "Nieuwe programma-aanpassing",
 		"New Sensor": "Nieuwe sensor",

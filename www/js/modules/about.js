@@ -37,8 +37,8 @@ OSApp.About.displayPage = function() {
 					<li>
 						<p>
 							${OSApp.Language._("This is open source software: source code and changelog for this application can be found at")}
-							<a class="iab squeeze" target="_blank" href="https://github.com/bbrademan/RainDrop-App/">
-								https://github.com/bbrademan/RainDrop-App/
+							<a class="iab squeeze" target="_blank" href="https://github.com/bbrademan/ViriDrop-App/">
+								https://github.com/bbrademan/ViriDrop-App/
 							</a>
 						</p>
 						<p>

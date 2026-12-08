@@ -8,13 +8,13 @@
 		"sprinkler",
 		"water"
 	],
-	"homepage": "https://github.com/bbrademan/RainDrop-App",
+	"homepage": "https://github.com/bbrademan/ViriDrop-App",
 	"bugs": {
-		"url": "https://github.com/bbrademan/RainDrop-App/issues"
+		"url": "https://github.com/bbrademan/ViriDrop-App/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/bbrademan/RainDrop-App.git"
+		"url": "https://github.com/bbrademan/ViriDrop-App.git"
 	},
 	"license": "AGPL-3.0",
 	"author": "Samer Albahra",

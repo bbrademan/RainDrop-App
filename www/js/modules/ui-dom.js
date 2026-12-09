@@ -708,6 +708,24 @@ OSApp.UIDom.bindPanel = function() {
 		return false;
 	} );
 
+	// ViriDrop: erase everything (settings, programs, Wi-Fi). The controller allows this only
+	// from the home network, because afterwards it can't be reached through the cloud.
+	panel.find( ".factory-reset" ).on( "click", function() {
+		if ( OSApp.currentSession.token ) {
+			OSApp.Errors.showError( OSApp.Language._( "Factory reset works only on your home network. Connect to the controller at home and try again." ) );
+			return false;
+		}
+		OSApp.UIDom.areYouSure( OSApp.Language._( "Erase all settings, programs and Wi-Fi?" ),
+			OSApp.Language._( "ViriDrop starts over in setup mode (Wi-Fi network ViriDrop_xxxxxx). This cannot be undone. Export your configuration first if you may want it back." ), function() {
+			$.mobile.loading( "show" );
+			OSApp.Firmware.sendToOS( "/cv?pw=&frst=1" ).done( function() {
+				$.mobile.loading( "hide" );
+				OSApp.Errors.showError( OSApp.Language._( "ViriDrop is erasing its settings and restarting in setup mode" ) );
+			} );
+		} );
+		return false;
+	} );
+
 	panel.find( ".changePassword > a" ).on( "click", OSApp.Network.changePassword );
 
 	panel.find( "#downgradeui" ).on( "click", function() {

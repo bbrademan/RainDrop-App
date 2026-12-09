@@ -121,10 +121,16 @@ OSApp.Language.updateLang = function( lang ) {
 		return;
 	}
 
-	$.getJSON( OSApp.UIDom.getAppURLPath() + "locale/" + lang + ".js", function( store ) {
+	var useStore = function( store ) {
 		OSApp.uiState.language = store.messages;
 		OSApp.Language.setLang();
-	} ).fail( OSApp.Language.setLang );
+	};
+
+	// ViriDrop: the copy of the app built into the controller has no translations (to save
+	// flash), so fetch them from the hosted app when online; otherwise stay in English.
+	$.getJSON( OSApp.UIDom.getAppURLPath() + "locale/" + lang + ".js", useStore ).fail( function() {
+		$.getJSON( "https://ui.viridrop.com/locale/" + lang + ".js", useStore ).fail( OSApp.Language.setLang );
+	} );
 };
 
 OSApp.Language.languageSelect = function() {

@@ -58,6 +58,22 @@ if (mainText.includes("appVersion: '0.0.0'")) {
 	fs.writeFileSync(mainFile, mainText.replace("appVersion: '0.0.0'", `appVersion: '${version}'`));
 }
 
+// The service worker serves the app from a cache named after the version, so each build gets a
+// fresh cache and phones pick up the new app (the old cache is deleted when the new one activates).
+const swFile = path.join(out, "sw.js");
+let swText = fs.readFileSync(swFile, "utf8");
+if (!swText.includes('"ViriDrop-v0.0.0"')) {
+	console.error("www/sw.js is missing its cache-name marker (\"ViriDrop-v0.0.0\").");
+	process.exit(1);
+}
+swText = swText.replace('"ViriDrop-v0.0.0"', JSON.stringify("ViriDrop-v" + version));
+const unlisted = modules.filter(m => !swText.includes(`"/js/modules/${m}"`));
+if (unlisted.length) {
+	console.error("Add these modules to www/sw.js (cacheFiles): " + unlisted.join(", "));
+	process.exit(1);
+}
+fs.writeFileSync(swFile, swText);
+
 const assets = files.concat(resources, "modules.json").sort();
 const hash = crypto.createHash("sha256");
 for (const f of assets) {

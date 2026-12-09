@@ -40,6 +40,7 @@ cacheFiles = cacheFiles.concat([
 	"/js/modules/bundles.js",
 	"/js/modules/card-list.js",
 	"/js/modules/cards.js",
+	"/js/modules/cycle-soak.js",
 	"/js/modules/dashboard.js",
 	"/js/modules/dates.js",
 	"/js/modules/errors.js",
@@ -53,6 +54,8 @@ cacheFiles = cacheFiles.concat([
 	"/js/modules/options.js",
 	"/js/modules/preview.js",
 	"/js/modules/programs.js",
+	"/js/modules/qrcode-generator.js",
+	"/js/modules/remote-access.js",
 	"/js/modules/sites.js",
 	"/js/modules/station-attributes.js",
 	"/js/modules/station-queue.js",
@@ -240,6 +243,8 @@ cacheFiles = cacheFiles.concat([
 
 self.addEventListener("install", (e) => {
     console.log("[Service Worker] Install");
+    // ViriDrop: a new app version replaces the old one on the next load, not after every tab closes.
+    self.skipWaiting();
     e.waitUntil(
         caches.open(cacheName).then((cache) => {
             console.log("[Service Worker] Caching all the files");
@@ -282,6 +287,7 @@ self.addEventListener("fetch", function (e) {
 });
 
 self.addEventListener("activate", (e) => {
+    e.waitUntil(self.clients.claim());
     e.waitUntil(
         caches.keys().then((keyList) => {
             return Promise.all(keyList.map((key) => {

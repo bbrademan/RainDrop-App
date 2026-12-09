@@ -79,9 +79,20 @@ OSApp.RemoteAccess.handlePendingAdd = function( sites, current ) {
 		}
 		return false;
 	}
-	setTimeout( function() {
-		OSApp.RemoteAccess.openAddForm( pending );
-	}, 800 );
+	// Open the form once the page the app is about to show has appeared (a popup opened during a
+	// page change is closed by it); fall back to a timer if no page change comes.
+	var opened = false,
+		open = function() {
+			if ( opened ) {
+				return;
+			}
+			opened = true;
+			OSApp.RemoteAccess.openAddForm( pending );
+		};
+	$( document ).one( "pagecontainershow", function() {
+		setTimeout( open, 300 );
+	} );
+	setTimeout( open, 3000 );
 	return false;
 };
 

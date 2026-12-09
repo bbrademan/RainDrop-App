@@ -2553,7 +2553,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 				en: 0,
 				token: "",
 				server: OSApp.Constants.cloud.DEVICE_SERVER,
-				port: 80
+				port: 443
 			}, OSApp.Utils.unescapeJSON( curr ) );
 
 		$( ".ui-popup-active" ).find( "[data-role='popup']" ).popup( "close" );
@@ -2587,7 +2587,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 							"</div>" +
 							"<div class='ui-block-b' style='width:75%'>" +
 								"<input class='otc-input' type='number' id='port' data-mini='true' pattern='[0-9]*' min='0' max='65535'" +
-									( options.en ? "" : "disabled='disabled'" ) + " placeholder='80' value='" + options.port + "' required />" +
+									( options.en ? "" : "disabled='disabled'" ) + " placeholder='443' value='" + options.port + "' required />" +
 							"</div>" +
 						"</div>" +
 					"</div>" +

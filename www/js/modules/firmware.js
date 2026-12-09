@@ -569,32 +569,59 @@ OSApp.Firmware.getTrustedGithubUrl = function( value ) {
 	}
 };
 
+OSApp.Firmware.VIRIDROP_RELEASE_CATALOG = "https://firmware.viridrop.com/v1/manifest.json";
+OSApp.Firmware.VIRIDROP_RELEASE_TARGET = "os4-esp32c6-n8";
+
+// Single comparable number for a firmware version and build, e.g. 221 + build 101 -> 22100101
+OSApp.Firmware.releaseKey = function( version, build ) {
+	return ( parseInt( version, 10 ) || 0 ) * 100000 + ( parseInt( build, 10 ) || 0 );
+};
+
+// Newest release in the signed catalog that targets the ViriDrop controller, or null
+OSApp.Firmware.newestCatalogRelease = function( catalog ) {
+	var newest = null;
+	( catalog && Array.isArray( catalog.releases ) ? catalog.releases : [] ).forEach( function( release ) {
+		if ( !release || !Array.isArray( release.targets ) ||
+			release.targets.indexOf( OSApp.Firmware.VIRIDROP_RELEASE_TARGET ) === -1 ) {
+			return;
+		}
+		if ( !newest || OSApp.Firmware.releaseKey( release.version, release.build ) >
+			OSApp.Firmware.releaseKey( newest.version, newest.build ) ) {
+			newest = release;
+		}
+	} );
+	return newest;
+};
+
 OSApp.Firmware.checkFirmwareUpdate = function() {
 
 	// Update checks are only be available for Arduino firmwares
 	if ( OSApp.Firmware.checkOSVersion( 200 ) && ( ( typeof parseFloat(OSApp.Firmware.getHWVersion()) === "number" && parseFloat(OSApp.Firmware.getHWVersion()) >= 3 ) || OSApp.Firmware.isOSPi() ) ) {
 
-		// Github API to get releases for OpenSprinkler firmware
-		$.getJSON( "https://api.github.com/repos/bbrademan/ViriDrop-Firmware/releases" ).done( function( data ) {
-			// Convert both the controller version and the site version to decimals
-			let controller = OSApp.currentSession.controller.options.fwv;
-			let recent = data[ 0 ].tag_name;
+		// ViriDrop: read the signed release catalog that the controller's update page also uses
+		$.getJSON( OSApp.Firmware.VIRIDROP_RELEASE_CATALOG ).done( function( catalog ) {
+			var options = OSApp.currentSession.controller.options,
+				latest = OSApp.Firmware.newestCatalogRelease( catalog );
 
-			if ( OSApp.currentSession.controller.options.fwm ) {
-				controller += OSApp.currentSession.controller.options.fwm / 10;
+			if ( !latest || OSApp.Firmware.releaseKey( latest.version, latest.build ) <=
+				OSApp.Firmware.releaseKey( options.fwv, options.fwm ) ) {
+				return;
 			}
 
-			if ( typeof recent === "string" && recent.includes("(") ) {
-				recent = parseFloat(recent.replace("(", ".").replace(")", ""));
-			}
+			// Shape the release like the GitHub release object the notice below expects
+			var latestKey = OSApp.Firmware.releaseKey( latest.version, latest.build ),
+				data = [ {
+					tag_name: latestKey,
+					name: String( latest.version ).split( "" ).join( "." ) + "(" + latest.build + ")",
+					html_url: null
+				} ];
 
-			if ( controller < recent ) {
-
+			{
 				// Grab a local storage variable which defines the firmware version for the last dismissed update
 				OSApp.Storage.get( "updateDismiss", function( flag ) {
 
 					// If the variable does not exist or is lower than the newest update, show the update notification
-					if ( !flag.updateDismiss || flag.updateDismiss < data[ 0 ].tag_name ) {
+					if ( !( Number( flag.updateDismiss ) >= data[ 0 ].tag_name ) ) {
 						var notificationUpdateState = OSApp.Firmware.getBrowserFirmwareUpdateState();
 						OSApp.Notifications.addNotification( {
 							id: "firmware-update",

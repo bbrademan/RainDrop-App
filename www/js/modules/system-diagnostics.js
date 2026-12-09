@@ -71,7 +71,7 @@ OSApp.SystemDiagnostics.showDiagnostics = function() {
 	if ( typeof OSApp.currentSession.controller.settings.otcs === "number" ) {
 		popup += "<div class='debugWUHeading'>Integrations</div>" +
 			"<table class='debugWUTable'>" +
-			"<tr><td>ViriDrop Cloud</td><td>" + OSApp.SystemDiagnostics.resolveOTCStatus( OSApp.currentSession.controller.settings.otcs ) + "</td></tr>" +
+			"<tr><td>ViriDrop Cloud</td><td>" + OSApp.SystemDiagnostics.resolveOTCStatus( OSApp.currentSession.controller.settings.otcs, OSApp.currentSession.controller.settings.otcb ) + "</td></tr>" +
 		"</table>";
 	}
 
@@ -86,7 +86,15 @@ OSApp.SystemDiagnostics.showDiagnostics = function() {
 	return false;
 };
 
-OSApp.SystemDiagnostics.resolveOTCStatus = function( status ) {
+OSApp.SystemDiagnostics.resolveOTCStatus = function( status, blocked ) {
+	// ViriDrop firmware holds remote access off while the factory password is set (otcb 1)
+	// or password checking is turned off (otcb 2).
+	if ( !status && Number( blocked ) === 1 ) {
+		return OSApp.Language._( "Off until the device password is changed" );
+	}
+	if ( !status && Number( blocked ) === 2 ) {
+		return OSApp.Language._( "Off while Ignore Password is on" );
+	}
 	switch ( status ) {
 		case 0:
 			return OSApp.Language._( "Not Enabled" );

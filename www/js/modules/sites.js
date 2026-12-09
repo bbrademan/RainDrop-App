@@ -465,6 +465,7 @@ OSApp.Sites.checkConfigured = function( firstLoad ) {
 
 		if ( !names.length ) {
 			if ( firstLoad ) {
+				OSApp.RemoteAccess.handlePendingAdd( sites, current );
 				if ( data.cloudToken === undefined || data.cloudToken === null ) {
 					OSApp.UIDom.changePage( "#start", {
 						transition: "none"
@@ -475,6 +476,11 @@ OSApp.Sites.checkConfigured = function( firstLoad ) {
 					} );
 				}
 			}
+			return;
+		}
+
+		// ViriDrop: a ?add=<key> link (QR code or "Open on This Device") picks or adds a controller.
+		if ( firstLoad && OSApp.RemoteAccess.handlePendingAdd( sites, current ) ) {
 			return;
 		}
 
@@ -1067,6 +1073,11 @@ OSApp.Sites.updatePasswordSecurityNotification = function() {
 	if ( !ignorePassword && !defaultPassword && !emptyPassword ) {
 		OSApp.Notifications.removeNotificationById( notificationId );
 		return;
+	}
+
+	// ViriDrop: the factory password must be replaced before anything else (see remote-access.js).
+	if ( OSApp.RemoteAccess.needsPasswordChange() ) {
+		setTimeout( OSApp.RemoteAccess.promptPasswordChange, 1000 );
 	}
 
 	OSApp.Notifications.addNotification( {

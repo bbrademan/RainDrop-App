@@ -635,6 +635,8 @@ OSApp.UIDom.bindPanel = function() {
 
 	panel.find( "a[href='#debugWU']" ).on( "click", OSApp.SystemDiagnostics.showDiagnostics );
 
+	panel.find( ".remote-access" ).on( "click", OSApp.RemoteAccess.show );
+
 	panel.find( "a[href='#localization']" ).on( "click", OSApp.Language.languageSelect );
 
 	panel.find( ".export_config" ).on( "click", function() {

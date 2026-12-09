@@ -823,7 +823,14 @@ OSApp.Network.changePassword = function( opt ) {
 				} );
 				$.mobile.loading( "hide" );
 				popup.popup( "close" );
-				OSApp.Errors.showError( OSApp.Language._( "Password changed successfully" ) );
+				var cloudSettings = OSApp.currentSession.controller.settings || {};
+				if ( Number( cloudSettings.otcb ) === 1 && cloudSettings.otc && cloudSettings.otc.en ) {
+					// The controller restarts by itself (when idle) to start remote access.
+					cloudSettings.otcb = 0;
+					OSApp.Errors.showError( OSApp.Language._( "Password changed. ViriDrop restarts in a few seconds to turn on remote access." ) );
+				} else {
+					OSApp.Errors.showError( OSApp.Language._( "Password changed successfully" ) );
+				}
 			}
 		} );
 
@@ -835,6 +842,9 @@ OSApp.Network.changePassword = function( opt ) {
 		popup.remove();
 		if ( opt.fixIncorrect && !didSubmit ) {
 			opt.cancel();
+		}
+		if ( typeof opt.afterClose === "function" ) {
+			opt.afterClose();
 		}
 	} ).popup().enhanceWithin();
 

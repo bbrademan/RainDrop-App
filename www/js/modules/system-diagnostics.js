@@ -71,7 +71,7 @@ OSApp.SystemDiagnostics.showDiagnostics = function() {
 	if ( typeof OSApp.currentSession.controller.settings.otcs === "number" ) {
 		popup += "<div class='debugWUHeading'>Integrations</div>" +
 			"<table class='debugWUTable'>" +
-			"<tr><td>OpenThings Cloud</td><td>" + OSApp.SystemDiagnostics.resolveOTCStatus( OSApp.currentSession.controller.settings.otcs ) + "</td></tr>" +
+			"<tr><td>ViriDrop Cloud</td><td>" + OSApp.SystemDiagnostics.resolveOTCStatus( OSApp.currentSession.controller.settings.otcs ) + "</td></tr>" +
 		"</table>";
 	}
 

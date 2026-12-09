@@ -850,7 +850,7 @@ OSApp.Network.changePassword = function( opt ) {
 				var urlDest = "/jc?pw=" + pw;
 
 				$.ajax( {
-					url: OSApp.currentSession.token ? "https://cloud.openthings.io/forward/v1/" + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
+					url: OSApp.currentSession.token ? OSApp.Constants.cloud.FORWARD_URL + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
 					type: "GET",
 					dataType: "json"
 				} ).then(
@@ -879,7 +879,7 @@ OSApp.Network.checkPW = function( pass, callback ) {
 	var urlDest = "/sp?pw=" + encodeURIComponent( pass ) + "&npw=" + encodeURIComponent( pass ) + "&cpw=" + encodeURIComponent( pass );
 
 	$.ajax( {
-		url: OSApp.currentSession.token ? "https://cloud.openthings.io/forward/v1/" + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
+		url: OSApp.currentSession.token ? OSApp.Constants.cloud.FORWARD_URL + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
 		cache: false,
 		crossDomain: true,
 		type: "GET"

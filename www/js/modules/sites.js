@@ -397,7 +397,7 @@ OSApp.Sites.displayPage = function() {
 OSApp.Sites.testSite = function( site, id, callback ) {
 	callback = callback || function() {};
 	var urlDest = "/jo?pw=" + encodeURIComponent( site.os_pw ),
-		url = site.os_token ? "https://cloud.openthings.io/forward/v1/" + site.os_token + urlDest : ( site.ssl === "1" ? "https://" : "http://" ) + site.os_ip + urlDest;
+		url = site.os_token ? OSApp.Constants.cloud.FORWARD_URL + site.os_token + urlDest : ( site.ssl === "1" ? "https://" : "http://" ) + site.os_ip + urlDest;
 
 	$.ajax( {
 		url: url,
@@ -793,7 +793,7 @@ OSApp.Sites.submitNewSite = function( ssl, useAuth ) {
 	}
 
 	if ( token && token.length !== 32 ) {
-		OSApp.Errors.showError( OSApp.Language._( "OpenThings Token must be 32 characters long." ) );
+		OSApp.Errors.showError( OSApp.Language._( "ViriDrop Cloud token must be 32 characters long." ) );
 		return;
 	}
 
@@ -819,7 +819,7 @@ OSApp.Sites.submitNewSite = function( ssl, useAuth ) {
 	}
 
 	var urlDest = "/jo?pw=" + md5( $( "#os_pw" ).val() ),
-		url = token ? "https://cloud.openthings.io/forward/v1/" + token + urlDest : prefix + ip + urlDest;
+		url = token ? OSApp.Constants.cloud.FORWARD_URL + token + urlDest : prefix + ip + urlDest;
 
 	//Submit form data to the server
 	$.ajax( {
@@ -842,7 +842,7 @@ OSApp.Sites.submitNewSite = function( ssl, useAuth ) {
 				return;
 			}
 			$.ajax( {
-				url: token ? "https://cloud.openthings.io/forward/v1/" + token : prefix + ip,
+				url: token ? OSApp.Constants.cloud.FORWARD_URL + token : prefix + ip,
 				type: "GET",
 				dataType: "text",
 				timeout: 10000,

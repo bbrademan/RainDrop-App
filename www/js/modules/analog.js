@@ -657,7 +657,7 @@ OSApp.Analog.showAnalogSensorConfig = ( function() {
 			var dest = "/so?pw=&csv=1";
 			dest = dest.replace( "pw=", "pw=" + encodeURIComponent( OSApp.currentSession.pass ) );
 			link.target = "_blank";
-			link.href = OSApp.currentSession.token ? "https://cloud.openthings.io/forward/v1/" + OSApp.currentSession.token + dest : OSApp.currentSession.prefix + OSApp.currentSession.ip + dest;
+			link.href = OSApp.currentSession.token ? OSApp.Constants.cloud.FORWARD_URL + OSApp.currentSession.token + dest : OSApp.currentSession.prefix + OSApp.currentSession.ip + dest;
 			document.body.appendChild( link ); // Required for FF
 			link.click();
 		} );

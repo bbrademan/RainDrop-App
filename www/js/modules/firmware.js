@@ -58,7 +58,7 @@ OSApp.Firmware.sendToOS = function( dest, type, requestOptions ) {
 		usePOST = ( isChange && OSApp.Firmware.checkOSVersion( 300 ) ),
 		urlDest = usePOST ? dest.split( "?" )[ 0 ] : dest,
 		obj = {
-			url: OSApp.currentSession.token ? "https://cloud.openthings.io/forward/v1/" + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
+			url: OSApp.currentSession.token ? OSApp.Constants.cloud.FORWARD_URL + OSApp.currentSession.token + urlDest : OSApp.currentSession.prefix + OSApp.currentSession.ip + urlDest,
 			type: usePOST ? "POST" : "GET",
 			data: usePOST ? OSApp.Firmware.getUrlVars( dest ) : null,
 			dataType: type,

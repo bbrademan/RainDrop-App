@@ -1031,7 +1031,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			list += "<div class='ui-field-contain'>" +
 						"<label for='otc'>" + OSApp.Language._( "OTC" ) +
 							"<button style='display:inline-block;' data-helptext='" +
-								OSApp.Language._( "OpenThings Cloud (OTC) allows remote access using OTC Token ." ) +
+								OSApp.Language._( "ViriDrop Cloud (OTC) allows remote access using OTC Token ." ) +
 								"' class='help-icon btn-no-border ui-btn ui-icon-info ui-btn-icon-notext'>" +
 							"</button>" +
 						"</label>" +
@@ -2552,7 +2552,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 			options = $.extend( {}, {
 				en: 0,
 				token: "",
-				server: "ws.cloud.openthings.io",
+				server: OSApp.Constants.cloud.DEVICE_SERVER,
 				port: 80
 			}, OSApp.Utils.unescapeJSON( curr ) );
 
@@ -2560,7 +2560,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 
 		var popup = $( "<div data-role='popup' data-theme='a' id='otcSettings'>" +
 				"<div data-role='header' data-theme='b'>" +
-					"<h1>" + OSApp.Language._( "OpenThings Cloud (OTC) Settings" ) + "</h1>" +
+					"<h1>" + OSApp.Language._( "ViriDrop Cloud (OTC) Settings" ) + "</h1>" +
 				"</div>" +
 				"<div class='ui-content'>" +
 					"<label for='enable'>" + OSApp.Language._( "Enable" ) + "</label>" +
@@ -2604,7 +2604,7 @@ OSApp.Options.showOptions = function( expandItem ) {
 		} );
 		popup.find( ".submit" ).on( "click", function() {
 			if ( popup.find( "#enable" ).prop( "checked" ) && popup.find( "#token" ).val().length !== 32 ) {
-				OSApp.Errors.showError( OSApp.Language._( "OpenThings Token must be 32 characters long." ) );
+				OSApp.Errors.showError( OSApp.Language._( "ViriDrop Cloud token must be 32 characters long." ) );
 				return;
 			}
 

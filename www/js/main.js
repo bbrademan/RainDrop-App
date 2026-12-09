@@ -23,6 +23,12 @@ var OSApp = OSApp || {};
 
 // App Constants
 OSApp.Constants = {
+	cloud: {
+		// ViriDrop remote access relay: the app reaches a controller at FORWARD_URL + token + command,
+		// and each controller keeps a websocket open to DEVICE_SERVER (port 80).
+		FORWARD_URL: "https://cloud.viridrop.com/forward/v1/",
+		DEVICE_SERVER: "cloud.viridrop.com"
+	},
 	dialog: { // Dialog constants
 		REMOVE_STATION: 1
 	},

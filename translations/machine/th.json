@@ -3915,8 +3915,8 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenThings Cloud (OTC) Settings": {
-			"text": "การตั้งค่า OpenThings Cloud (OTC)",
+		"ViriDrop Cloud Cloud (OTC) Settings": {
+			"text": "การตั้งค่า ViriDrop Cloud Cloud (OTC)",
 			"sourceHash": "cfc9f5e910a91724190f15dca2841b53364db363023568bbbdd87178397e504d",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
 			"glossaryHash": "24f15d043617232b80d960f98781346922d793ce992a7a94d5269866822690b1",
@@ -3924,8 +3924,8 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenThings Cloud (OTC) allows remote access using OTC Token .": {
-			"text": "OpenThings Cloud (OTC) ช่วยให้เข้าถึงจากระยะไกลได้ด้วยโทเคน OTC",
+		"ViriDrop Cloud Cloud (OTC) allows remote access using OTC Token .": {
+			"text": "ViriDrop Cloud Cloud (OTC) ช่วยให้เข้าถึงจากระยะไกลได้ด้วยโทเคน OTC",
 			"sourceHash": "31297e7482724682fa494b9d230300a81c8aa0af6853bdf291be75560a3c81d4",
 			"contextHash": "528c165ee7380d1b20771f90e77dcddc4719e03a76fa5a3816ab4ebcdc0443cf",
 			"glossaryHash": "24f15d043617232b80d960f98781346922d793ce992a7a94d5269866822690b1",
@@ -3933,8 +3933,8 @@
 			"generator": "Codex assisted translation / full catalog completion-v1 / 2026-10-22",
 			"review": "unreviewed"
 		},
-		"OpenThings Token must be 32 characters long.": {
-			"text": "โทเคน OpenThings ต้องยาว 32 อักขระ",
+		"ViriDrop Cloud Token must be 32 characters long.": {
+			"text": "โทเคน ViriDrop Cloud ต้องยาว 32 อักขระ",
 			"sourceHash": "60c4567bf5457283e35c706cc114c2764582c2d02b3e78ae8b069a66d68cb3c7",
 			"contextHash": "fa2a37ad9cf24fe23be0602775746e031eea843dbc5b1e052a434344b78756fd",
 			"glossaryHash": "24f15d043617232b80d960f98781346922d793ce992a7a94d5269866822690b1",

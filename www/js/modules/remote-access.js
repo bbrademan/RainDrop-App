@@ -148,13 +148,27 @@ OSApp.RemoteAccess.show = function() {
 			( svg ? "<div class='ra-qr' style='width:220px;max-width:100%;margin:0 auto;background:#fff'>" + svg + "</div>" : "" ) +
 			"<a class='ra-open ui-btn ui-btn-b ui-corner-all' target='_blank' rel='noopener noreferrer'>" +
 				OSApp.Language._( "Open on This Device" ) + "</a>" +
-			"<p class='smaller'>" + OSApp.Language._( "Opens the ViriDrop app with remote access. Tip: add it to your home screen." ) + "</p>";
+			"<p class='smaller'>" + OSApp.Language._( "Opens the ViriDrop app with remote access. Tip: add it to your home screen." ) + "</p>" +
+			"<button class='ra-share ui-btn ui-corner-all'>" + OSApp.Language._( "Share Access" ) + "</button>" +
+			"<p class='smaller'>" + OSApp.Language._( "Sends this link by text or email. Share it only with people you trust; they also need the device password." ) + "</p>" +
+			( Number( settings.otcp ) === 1 ?
+				( OSApp.currentSession.token ?
+					"<p class='smaller'>" + OSApp.Language._( "To replace this key, open the app on your home network." ) + "</p>" :
+					"<button class='ra-reset ui-btn ui-corner-all'>" + OSApp.Language._( "Reset Remote Access Key" ) + "</button>" ) : "" );
 	}
 
 	var popup = $( "<div data-role='popup' id='remoteAccess' class='ui-content ui-page-theme-a' style='max-width:340px'>" +
 		"<h3 class='center' style='margin-top:0'>" + OSApp.Language._( "Remote Access" ) + "</h3>" + body + "</div>" );
 
 	popup.find( ".ra-open" ).attr( "href", link );
+	popup.find( ".ra-share" ).on( "click", function() {
+		OSApp.RemoteAccess.share( link, name );
+		return false;
+	} );
+	popup.find( ".ra-reset" ).on( "click", function() {
+		popup.one( "popupafterclose", OSApp.RemoteAccess.resetKey ).popup( "close" );
+		return false;
+	} );
 	popup.find( ".ra-password" ).on( "click", function() {
 		popup.one( "popupafterclose", function() {
 			OSApp.Network.changePassword();
@@ -164,6 +178,48 @@ OSApp.RemoteAccess.show = function() {
 
 	OSApp.UIDom.openPopup( popup );
 	return false;
+};
+
+// Share the add link through the phone's share sheet, or copy it where that isn't available.
+OSApp.RemoteAccess.share = function( link, name ) {
+	var text = OSApp.Language._( "Add my ViriDrop to your phone. You will also need the device password." );
+	if ( navigator.share ) {
+		navigator.share( { title: name || "ViriDrop", text: text, url: link } ).catch( function() {} );
+		return;
+	}
+	if ( navigator.clipboard && navigator.clipboard.writeText ) {
+		navigator.clipboard.writeText( link ).then( function() {
+			OSApp.Errors.showError( OSApp.Language._( "Link copied. Paste it into a text or email." ) );
+		}, function() {
+			OSApp.Errors.showError( link );
+		} );
+		return;
+	}
+	OSApp.Errors.showError( link );
+};
+
+// Replace this controller's remote-access key (home network only). The controller asks the key
+// service with its device secret, saves the new key and restarts.
+OSApp.RemoteAccess.resetKey = function() {
+	OSApp.UIDom.areYouSure( OSApp.Language._( "Replace the remote access key?" ),
+		OSApp.Language._( "The QR label, shared links and phones using the old key stop working. Each phone then needs the new code from this page. ViriDrop restarts." ),
+		function() {
+			$.mobile.loading( "show" );
+			OSApp.Firmware.sendToOS( "/rk?pw=", "json" ).done( function( result ) {
+				$.mobile.loading( "hide" );
+				if ( result && result.result === 1 && OSApp.RemoteAccess.isValidKey( result.key ) ) {
+					var otc = OSApp.currentSession.controller.settings.otc || {};
+					otc.token = result.key;
+					OSApp.currentSession.controller.settings.otc = otc;
+					OSApp.Errors.showError( OSApp.Language._( "New key set. ViriDrop is restarting; open Remote Access again in a minute for the new code." ) );
+				} else {
+					OSApp.Errors.showError( OSApp.Language._( "The key could not be replaced. Check the internet connection and try again." ) );
+				}
+			} ).fail( function() {
+				$.mobile.loading( "hide" );
+				OSApp.Errors.showError( OSApp.Language._( "The key could not be replaced. Check the internet connection and try again." ) );
+			} );
+		} );
 };
 
 // Required first step: while the factory password is set, ask for a new one every time the app

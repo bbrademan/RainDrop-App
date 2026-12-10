@@ -193,15 +193,32 @@ OSApp.RemoteAccess.share = function( link, name ) {
 		navigator.share( { title: name || "ViriDrop", text: text, url: link } ).catch( function() {} );
 		return;
 	}
-	if ( navigator.clipboard && navigator.clipboard.writeText ) {
-		navigator.clipboard.writeText( link ).then( function() {
+	var copied = function() {
 			OSApp.Errors.showError( OSApp.Language._( "Link copied. Paste it into a text or email." ) );
-		}, function() {
-			OSApp.Errors.showError( link );
-		} );
+		},
+		// Plain-http pages (the controller's own address) have no navigator.clipboard;
+		// the older copy command still works there.
+		legacyCopy = function() {
+			var area = document.createElement( "textarea" ), ok = false;
+			area.value = link;
+			area.setAttribute( "readonly", "" );
+			area.style.position = "fixed";
+			area.style.opacity = "0";
+			document.body.appendChild( area );
+			area.select();
+			try { ok = document.execCommand( "copy" ); } catch ( e ) { ok = false; }
+			document.body.removeChild( area );
+			if ( ok ) {
+				copied();
+			} else {
+				OSApp.Errors.showError( link );
+			}
+		};
+	if ( navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext ) {
+		navigator.clipboard.writeText( link ).then( copied, legacyCopy );
 		return;
 	}
-	OSApp.Errors.showError( link );
+	legacyCopy();
 };
 
 // Replace this controller's remote-access key (home network only). The controller asks the key

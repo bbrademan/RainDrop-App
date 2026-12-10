@@ -93,6 +93,12 @@ OSApp.RemoteAccess.handlePendingAdd = function( sites, current ) {
 		setTimeout( open, 300 );
 	} );
 	setTimeout( open, 3000 );
+	// A new key: go straight to the add form. Don't first open the saved controller, which may
+	// be unreachable (e.g. it was saved with this controller's old key) and would show an error.
+	if ( Object.keys( sites ).length ) {
+		OSApp.UIDom.changePage( "#site-control", { transition: "none" } );
+		return true;
+	}
 	return false;
 };
 

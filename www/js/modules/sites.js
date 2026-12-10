@@ -327,6 +327,7 @@ OSApp.Sites.displayPage = function() {
 										OSApp.currentSession.ip = "";
 										OSApp.currentSession.pass = "";
 										OSApp.UIDom.changePage( "#start" );
+										OSApp.Errors.showError( OSApp.Language._( "Site deleted successfully" ) );
 										return;
 									}
 								} );

@@ -18,6 +18,13 @@ var OSApp = OSApp || {};
 OSApp.Network = OSApp.Network || {};
 
 // Automatic device detection functions
+// ViriDrop: a secure (https) page, such as https://ui.viridrop.com, may not contact plain-http
+// devices on the home network, so finding the router and scanning for controllers can't work
+// there (and the blocked requests used to be mistaken for "router found").
+OSApp.Network.canScanLocalNetwork = function() {
+	return typeof window.cordova !== "undefined" || window.location.protocol !== "https:";
+};
+
 OSApp.Network.updateDeviceIP = function( finishCheck ) {
 	var finish = function( result ) {
 		OSApp.currentDevice.deviceIp = result;
@@ -27,6 +34,11 @@ OSApp.Network.updateDeviceIP = function( finishCheck ) {
 		}
 	},
 	ip;
+
+	if ( !OSApp.Network.canScanLocalNetwork() ) {
+		finish( undefined );
+		return;
+	}
 
 	try {
 

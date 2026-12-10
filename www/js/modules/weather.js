@@ -1030,9 +1030,26 @@ OSApp.Weather.testAPIKey = function( key, provider, callback ) {
 				callback( false );
 				return;
 			}
-			url = "https://data.api.xweather.com/conditions/42,-75?plimit=1&client_id=" + encodeURIComponent( parts[ 1 ] ) +
+			// ViriDrop: check the key through our weather server (the path the controller uses);
+			// Xweather may refuse a browser asking directly. Fall back to that only if the
+			// weather server has no /verifyKey (a custom server).
+			var direct = "https://data.api.xweather.com/conditions/42,-75?plimit=1&client_id=" + encodeURIComponent( parts[ 1 ] ) +
 				"&client_secret=" + encodeURIComponent( parts[ 2 ] );
-			break;
+			$.ajax( {
+				url: ( OSApp.currentSession.weatherServerUrl || OSApp.Constants.weather.DEFAULT_WEATHER_SERVER_URL ) +
+					"/verifyKey?provider=XW&key=" + encodeURIComponent( parts[ 1 ] + ":" + parts[ 2 ] ),
+				dataType: "json",
+				cache: false
+			} ).done( function( result ) {
+				callback( !!( result && result.ok ) );
+			} ).fail( function() {
+				$.ajax( { url: direct, cache: false } ).done( function( data ) {
+					callback( !( data.errors || data.success === false ) );
+				} ).fail( function() {
+					callback( false );
+				} );
+			} );
+			return;
 		}
 	}
 
